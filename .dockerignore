@@ -1,0 +1,10 @@
+.git
+.codex
+.planning
+node_modules
+dist
+bin
+obj
+tests/MedicalOffice.Web.E2E/node_modules
+restore.log
+restore-full.log
