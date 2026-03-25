@@ -20,6 +20,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("ClinicWeb");
 app.UseHttpsRedirection();
 app.UseExceptionHandler();
 app.UseAuthorization();

@@ -1,16 +1,15 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace MedicalOffice.Api.IntegrationTests;
 
-public sealed class HealthEndpointsTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class HealthEndpointsTests : IClassFixture<DoctorApiWebApplicationFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly DoctorApiWebApplicationFactory _factory;
 
-    public HealthEndpointsTests(WebApplicationFactory<Program> factory)
+    public HealthEndpointsTests(DoctorApiWebApplicationFactory factory)
     {
-        _factory = factory.WithWebHostBuilder(_ => { });
+        _factory = factory;
     }
 
     [Fact]

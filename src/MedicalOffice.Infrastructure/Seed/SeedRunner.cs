@@ -1,12 +1,21 @@
+using MedicalOffice.Domain.Doctors;
+using MedicalOffice.Infrastructure.Doctors;
+using MedicalOffice.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace MedicalOffice.Infrastructure.Seed;
 
-public sealed class SeedRunner(IOptions<SeedOptions> options)
+public sealed class SeedRunner(
+    IOptions<SeedOptions> options,
+    MedicalOfficeDbContext dbContext,
+    SyntheticDoctorGenerator doctorGenerator)
 {
     private readonly SeedOptions _options = options.Value;
+    private readonly MedicalOfficeDbContext _dbContext = dbContext;
+    private readonly SyntheticDoctorGenerator _doctorGenerator = doctorGenerator;
 
     public Task RunAsync(ILogger logger, string environmentName, CancellationToken cancellationToken = default)
     {
@@ -30,10 +39,30 @@ public sealed class SeedRunner(IOptions<SeedOptions> options)
         return normalizedMode switch
         {
             SeedOptions.NoneMode => Task.CompletedTask,
-            SeedOptions.ReferenceMode => Task.CompletedTask,
-            SeedOptions.DemoMode => Task.CompletedTask,
+            SeedOptions.ReferenceMode => RunDoctorSeedAsync(logger, "reference", _doctorGenerator.CreateReferenceDoctors(), cancellationToken),
+            SeedOptions.DemoMode => RunDoctorSeedAsync(logger, "demo", _doctorGenerator.Generate(20260201, 20), cancellationToken),
             _ => Task.CompletedTask
         };
+    }
+
+    private async Task RunDoctorSeedAsync(
+        ILogger logger,
+        string mode,
+        IReadOnlyList<SyntheticDoctor> doctors,
+        CancellationToken cancellationToken)
+    {
+        await _dbContext.Database.EnsureCreatedAsync(cancellationToken);
+
+        if (await _dbContext.Doctors.AnyAsync(cancellationToken))
+        {
+            logger.LogInformation("Seed runner skipped doctor inserts because records already exist.");
+            return;
+        }
+
+        await _dbContext.Doctors.AddRangeAsync(doctors, cancellationToken);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        logger.LogInformation("Seed runner inserted {Count} synthetic doctors in {Mode} mode.", doctors.Count, mode);
     }
 }
 

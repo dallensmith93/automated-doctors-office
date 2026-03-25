@@ -12,7 +12,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <h1>Autonomous Doctor's Office</h1>
         <nav>
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
-          <a href="#" aria-disabled="true">Doctors</a>
+          <a routerLink="/doctors" routerLinkActive="active">Doctors</a>
           <a href="#" aria-disabled="true">Patients</a>
           <a href="#" aria-disabled="true">Scheduling</a>
         </nav>
@@ -21,7 +21,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <header class="topbar">
           <div>
             <p class="eyebrow">Clinic operations shell</p>
-            <h2>Scaffold baseline</h2>
+            <h2>Clinic control surface</h2>
           </div>
           <span class="status">Synthetic-only</span>
         </header>

@@ -34,6 +34,15 @@ Run these commands for the Phase 1 baseline:
 - `docker compose up -d`
 - `docker compose config`
 
+Run these commands for the Phase 2 synthetic doctor engine:
+
+- `dotnet test MedicalOffice.sln -v minimal`
+- `npm run build`
+- `npm run test -- --watch=false`
+- `docker compose up -d --build postgres api web`
+- open `http://localhost:8080/api/doctors`
+- open `http://localhost:4200/doctors`
+
 ## Phase 1 Scope
 
 Phase 1 establishes:
@@ -51,3 +60,18 @@ Out of scope for Phase 1:
 - Matching and scheduling workflows
 - RBAC implementation
 - AI provider integration
+
+## Phase 2 Scope
+
+Phase 2 adds:
+
+- Synthetic doctor domain model and deterministic generation
+- Doctor list, detail, and generation APIs
+- Seeded synthetic clinician records in PostgreSQL
+- Angular doctor list and detail views with filtering and generation controls
+
+Runtime notes for Phase 2:
+
+- The doctor UI calls `http://localhost:8080/api/doctors`
+- The API allows `http://localhost:4200` for local browser access
+- Docker Desktop must be running before `docker compose up -d --build postgres api web`

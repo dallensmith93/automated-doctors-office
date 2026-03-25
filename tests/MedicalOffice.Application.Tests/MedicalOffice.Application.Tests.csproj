@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\MedicalOffice.Infrastructure\MedicalOffice.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\MedicalOffice.Application\MedicalOffice.Application.csproj" />
   </ItemGroup>
 </Project>
